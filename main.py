@@ -1,9 +1,7 @@
 import pygame
 import sys
 import time
-# sus
-
-
+import menu as m
 class Joueur:
     # masque 0 and 1: a l'arret \\ masque 2 : avance vers la droite 1 \\ masque 3 : avance vers la droite 2
     # masque 4 : avance vers la gauche 1 \\ masque 5 : avance vers la gauche 2 \\ masque 6 : saute
@@ -112,6 +110,8 @@ class Game:
         self.joueur2.objet = pygame.draw.rect(self.surf, "red",
                                             ((self.joueur2.pos_x + 20, self.joueur2.pos_y + 20), (60, 160)), 1)
     def print_joueur(self):
+        myfont=pygame.font.SysFont("LED", 80)
+        sus=pygame.font.SysFont("LED", 50)
         self.surf.blit(self.joueur1.masque[ self.joueur1.masque_on ],
                        (self.joueur1.pos_x, self.joueur1.pos_y))
         self.surf.blit(self.joueur2.masque[ self.joueur2.masque_on ],
@@ -184,7 +184,6 @@ class Game:
         COLLIDING=False
         if self.ballon.colliderect(self.panierdroit_comptage):
             self.joueur2.point+=1
-            print(self.joueur2.point)
             if self.joueur2.point >= 5 :
                 pygame.mixer.music.stop()
                 win =pygame.image.load("j1win.png").convert_alpha()
@@ -194,6 +193,7 @@ class Game:
                 panier = pygame.mixer.Sound("victoire.mp3")
                 panier.play()
                 time.sleep(5)
+                sys.exit()
             else :
                 pygame.mixer.pause()
                 goal=pygame.mixer.Sound("goal.mp3")
@@ -203,7 +203,6 @@ class Game:
             COLLIDING=True
         if self.ballon.colliderect(self.paniergauche_comptage):
             self.joueur1.point+=1
-            print(self.joueur1.point)
             if self.joueur1.point >= 5:
                 pygame.mixer.music.stop()
                 win = pygame.image.load("j2win.png").convert_alpha()
@@ -213,6 +212,7 @@ class Game:
                 panier = pygame.mixer.Sound("victoire.mp3")
                 panier.play()
                 time.sleep(5)
+                sys.exit()
             else :
                 pygame.mixer.pause()
                 goal = pygame.mixer.Sound("goal.mp3")
@@ -273,48 +273,49 @@ class Game:
                 self.possession=0
 
 
-if __name__ == '__main__':
+def party(player_1={"skin": "Blue", "up": pygame.K_z , "grab": pygame.K_s , "left": pygame.K_q, "right": pygame.K_d},
+    player_2={"skin": "Red", "up": pygame.K_UP  , "grab": pygame.K_DOWN, "left": pygame.K_LEFT ,"right": pygame.K_RIGHT}):
 
     color = {
-        "black": [
+        "Black": [
             [ "black_d_0.png", "black_d_1.png", "black_d_2.png", "black_d_3.png", "black_d_4.png" ],
             [ "black_g_0.png", "black_g_1.png", "black_g_2.png", "black_g_3.png", "black_g_4.png" ]
         ],
-        "blue": [
+        "Blue": [
             [ "blue_d_0.png", "blue_d_1.png", "blue_d_2.png", "blue_d_3.png", "blue_d_4.png" ],
             [ "blue_g_0.png", "blue_g_1.png", "blue_g_2.png", "blue_g_3.png", "blue_g_4.png" ]
         ],
-        "green": [
+        "Green": [
             [ "green_d_0.png", "green_d_1.png", "green_d_2.png", "green_d_3.png", "green_d_4.png" ],
             [ "green_g_0.png", "green_g_1.png", "green_g_2.png", "green_g_3.png", "green_g_4.png" ]
         ],
-        "gray": [
-            [ "gray_d_0.png", "gray_d_1.png", "gray_d_2.png", "gray_d_3.png", "gray_d_4.png" ],
-            [ "gray_g_0.png", "gray_g_1.png", "gray_g_2.png", "gray_g_3.png", "gray_g_4.png" ]
+        "Grey": [
+            [ "grey_d_0.png", "grey_d_1.png", "grey_d_2.png", "grey_d_3.png", "grey_d_4.png" ],
+            [ "grey_g_0.png", "grey_g_1.png", "grey_g_2.png", "grey_g_3.png", "grey_g_4.png" ]
         ],
-        "orange": [
+        "Orange": [
             [ "orange_d_0.png", "orange_d_1.png", "orange_d_2.png", "orange_d_3.png", "orange_d_4.png" ],
             [ "orange_g_0.png", "orange_g_1.png", "orange_g_2.png", "orange_g_3.png", "orange_g_4.png" ]
         ],
-        "purple": [
+        "Purple": [
             [ "purple_d_0.png", "purple_d_1.png", "purple_d_2.png", "purple_d_3.png", "purple_d_4.png" ],
             [ "purple_g_0.png", "purple_g_1.png", "purple_g_2.png", "purple_g_3.png", "purple_g_4.png" ]
         ],
-        "red": [
+        "Red": [
             [ "red_d_0.png", "red_d_1.png", "red_d_2.png", "red_d_3.png", "red_d_4.png" ],
             [ "red_g_0.png", "red_g_1.png", "red_g_2.png", "red_g_3.png", "red_g_4.png" ]
         ],
-        "white": [
+        "White": [
             [ "white_d_0.png", "white_d_1.png", "white_d_2.png", "white_d_3.png", "white_d_4.png" ],
             [ "white_g_0.png", "white_g_1.png", "white_g_2.png", "white_g_3.png", "white_g_4.png" ]
         ],
-        "yellow": [
+        "Yellow": [
             [ "yellow_d_0.png", "yellow_d_1.png", "yellow_d_2.png", "yellow_d_3.png", "yellow_d_4.png" ],
             [ "yellow_g_0.png", "yellow_g_1.png", "yellow_g_2.png", "yellow_g_3.png", "yellow_g_4.png" ]
         ]
     }
-
-
+    lt_1 = [ player_1["up"], player_1["grab"], player_1["left"], player_1["right"]]
+    lt_2 = [ player_2["up"], player_2["grab"], player_2["left"], player_2["right"]]
     pygame.init()
     pygame.mixer.init()
     myfont=pygame.font.SysFont("LED", 80)
@@ -324,11 +325,11 @@ if __name__ == '__main__':
     surf=pygame.display.set_mode((1400, 800))
 
     #l1=[ "amongus0.png", "amongus0bis.png", "amongus1.png", "amongus2.png", "amongus3.png","amongus4.png" ]  # the first element of the list is two element depending on what side the player is
-    l1 = color["black"][0]
-    joueur1=Joueur(300, 400, l1, 1, [ pygame.K_z, pygame.K_s, pygame.K_q, pygame.K_d ])  # right coordinate : 300,600
+    l1 = color[player_1["skin"]][0]
+    joueur1=Joueur(300, 400, l1, 1, lt_1)  # right coordinate : 300,600
     #l2=[ "amongus0.png", "amongus0bis.png", "amongus1.png", "amongus2.png", "amongus3.png", "amongus4.png" ]
-    l2 = color[ "purple" ][ 1 ]
-    joueur2=Joueur(1000, 400, l2, 2, [ pygame.K_UP, pygame.K_DOWN, pygame.K_LEFT, pygame.K_RIGHT ])
+    l2 = color[player_2["skin"]][1]
+    joueur2=Joueur(1000, 400, l2, 2, lt_2)
     # right coordinate : 1100,600
 
     terrain=pygame.image.load("terrain.png").convert_alpha()
@@ -360,3 +361,7 @@ if __name__ == '__main__':
         game.print_joueur()
         clock.tick(60)
         pygame.display.update()
+
+
+if __name__ == '__main__':
+    party()

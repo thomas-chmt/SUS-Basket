@@ -1,4 +1,5 @@
 import menu as m
+import main as p
 import pygame
 import sys
 
@@ -20,26 +21,27 @@ music = "theme.mp3"
 pygame.mixer.music.load(music)
 pygame.mixer.music.play(loops=-1)  # If the loops is -1 then the music will repeat indefinitely.
 
-skin_list = ["Purple", "Orange", "White", "Green", "Yellow", "Brown", "Blue", "Black", "Red"]
+skin_list = ["Purple", "Orange", "White", "Green", "Yellow", "Grey", "Blue", "Black", "Red"]
 selected_skin = None
 menu_open = False
+global player_1
+global player_2
+player_1 = {"skin": "Blue","up": pygame.K_z ,"grab": pygame.K_s ,"left": pygame.K_q ,"right": pygame.K_d}
+player_2 = {"skin": "Red","up": pygame.K_UP ,"grab": pygame.K_DOWN,"left": pygame.K_LEFT ,"right": pygame.K_RIGHT}
 
-player_1 = {"skin": "Blue","up": "pygame.K_z ","grab": "pygame.K_s ","left": "pygame.K_q ","right": "pygame.K_d"}
-player_2 = {"skin": "Red","up": "pygame.K_UP  ","grab": "pygame.K_DOWN","left": "pygame.K_LEFT ","right": "pygame.K_RIGHT"}
 
+k_up_p1 = pygame.K_z
+k_grab_p1 = pygame.K_s
+k_left_p1 = pygame.K_q
+k_right_p1 = pygame.K_d
 
-k_up_p1 = ""
-k_grab_p1 = ""
-k_left_p1 = ""
-k_right_p1 = ""
+k_up_p2 = pygame.K_UP
+k_grab_p2 = pygame.K_DOWN
+k_left_p2 = pygame.K_LEFT
+k_right_p2 = pygame.K_RIGHT
 
-k_up_p2 = ""
-k_grab_p2 = ""
-k_left_p2 = ""
-k_right_p2 = ""
-
-skin_p1 = ""
-skin_p2 = ""
+skin_p1 = "Blue"
+skin_p2 = "Red"
 
 class button():
     def __init__(self, color, x, y, width, height, text=''):
@@ -153,6 +155,7 @@ class ZoneTexte:
             else:
                 self.actif = False
 
+
 def main_setting():
 
 
@@ -261,6 +264,25 @@ def main_setting():
 
 
         if apply_button.click(pos) is True and event.type == pygame.MOUSEBUTTONDOWN:
+            for letter in 'abcdefghijklmnopqrstuvwxyz':
+                if k_up_p2 == letter:
+                    k_up_p2=getattr(pygame, f'K_{letter}')
+                if k_grab_p2 == letter:
+                    k_grab_p2=getattr(pygame, f'K_{letter}')
+                if k_left_p2 == letter:
+                    k_left_p2=getattr(pygame, f'K_{letter}')
+                if k_right_p2 == letter:
+                    k_right_p2=getattr(pygame, f'K_{letter}')
+
+            for letter in 'abcdefghijklmnopqrstuvwxyz':
+                if k_up_p1 == letter:
+                    k_up_p1=getattr(pygame, f'K_{letter}')
+                if k_grab_p1 == letter:
+                    k_grab_p1=getattr(pygame, f'K_{letter}')
+                if k_left_p1 == letter:
+                    k_left_p1=getattr(pygame, f'K_{letter}')
+                if k_right_p1 == letter:
+                    k_right_p1=getattr(pygame, f'K_{letter}')
             player_1["skin"] = skin_p1
             player_1["up"] = k_up_p1
             player_1["grab"] = k_grab_p1
@@ -273,9 +295,7 @@ def main_setting():
             player_2["left"] = k_left_p2
             player_2["right"] = k_right_p2
 
-            print(player_1)
-            print(player_2)
-
+            p.party(player_1,player_2)
 
 
         if back_button.click(pos) is True and event.type == pygame.MOUSEBUTTONDOWN:

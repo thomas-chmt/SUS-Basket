@@ -1,6 +1,7 @@
 import pygame
 import sys
 import settings as S
+import main as p
 
 pygame.init()
 
@@ -18,6 +19,7 @@ music = "theme.mp3"
 
 pygame.mixer.music.load(music)
 pygame.mixer.music.play(loops=-1)  # If the loops is -1 then the music will repeat indefinitely.
+
 
 class button():
     def __init__(self, color, x, y, width, height, text=''):
@@ -77,7 +79,7 @@ def menu():
             sys.exit()
 
         if play_button.click(pos) is True and event.type == pygame.MOUSEBUTTONDOWN:
-            print("go jouer")
+            p.party()
 
         if settings_button.click(pos) is True and event.type == pygame.MOUSEBUTTONDOWN:
             S.main_setting()
@@ -89,5 +91,6 @@ def menu():
         pygame.display.update()
 
 
-menu()
+if __name__ == '__main__':
+    menu()
 
